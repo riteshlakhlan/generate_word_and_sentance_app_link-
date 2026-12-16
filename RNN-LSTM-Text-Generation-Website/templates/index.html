@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Next-word prediction and sentence generation with RNN and LSTM models.">
+  <title>TextLab | RNN & LSTM Text Generation</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">T</span><span>TextLab</span></a>
+    <span class="top-note">DEEP LEARNING · NLP</span>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <div class="eyebrow"><span class="pulse"></span> RNN & LSTM LANGUAGE MODELS</div>
+      <h1>Turn a few words into<br><span>something more.</span></h1>
+      <p class="subtitle">Explore next-word prediction and text generation using recurrent neural networks.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="section-heading">
+        <div>
+          <h2>Text generation studio</h2>
+          <p>Choose a model, enter a prompt, and generate text.</p>
+        </div>
+        <span class="status"><span></span> Models ready to use</span>
+      </div>
+
+      <form id="generator-form">
+        <div class="controls">
+          <label class="field">
+            <span class="field-label">MODEL</span>
+            <select id="model">
+              <option value="lstm">LSTM</option>
+              <option value="rnn">Simple RNN</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">TASK</span>
+            <select id="mode">
+              <option value="next">Next-word prediction</option>
+              <option value="sentence">Sentence generation</option>
+            </select>
+          </label>
+          <label class="field word-count-field" id="word-count-field">
+            <span class="field-label">GENERATE WORDS</span>
+            <input id="num-words" type="number" min="1" max="100" value="15">
+          </label>
+        </div>
+
+        <label class="field prompt-field" for="prompt">
+          <span class="field-label">YOUR STARTING TEXT</span>
+          <textarea id="prompt" rows="4" maxlength="1000" placeholder="For example: The machine learning model"></textarea>
+        </label>
+        <div class="prompt-footer">
+          <span>Enter a phrase that gives the model some context.</span>
+          <span id="char-count">0 / 1000</span>
+        </div>
+
+        <div class="actions">
+          <button class="primary-btn" id="generate-btn" type="submit">
+            <span class="btn-text">Generate text</span><span class="arrow">→</span>
+          </button>
+          <button class="secondary-btn" id="clear-btn" type="button">Clear</button>
+        </div>
+      </form>
+
+      <section class="result-card" aria-live="polite">
+        <div class="result-top">
+          <div>
+            <span class="field-label">MODEL OUTPUT</span>
+            <h3 id="result-title">Your generated text will appear here</h3>
+          </div>
+          <button id="copy-btn" class="copy-btn" type="button" disabled>Copy text</button>
+        </div>
+        <div id="result" class="result-body empty">Your result will appear here after you generate text.</div>
+        <div id="result-meta" class="result-meta"></div>
+      </section>
+
+      <div id="error-box" class="error-box" role="alert" hidden></div>
+    </section>
+
+    <section class="info-grid">
+      <article class="info-card">
+        <span class="info-number">01</span>
+        <h3>Next-word prediction</h3>
+        <p>Predict the most likely next word based on the phrase you provide.</p>
+      </article>
+      <article class="info-card">
+        <span class="info-number">02</span>
+        <h3>Sentence generation</h3>
+        <p>Generate a sequence of words by repeatedly feeding each prediction back into the model.</p>
+      </article>
+      <article class="info-card">
+        <span class="info-number">03</span>
+        <h3>Compare architectures</h3>
+        <p>Switch between your trained Simple RNN and LSTM models.</p>
+      </article>
+    </section>
+
+    <footer>Built with Python, Flask, TensorFlow and JavaScript · RNN / LSTM NLP Project</footer>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
